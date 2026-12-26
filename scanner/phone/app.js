@@ -71,7 +71,7 @@ async function live(fresh) {
   let s;
   try { if (!navigator.mediaDevices?.getUserMedia) throw 0; s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); }
   catch { go('home'); return toast('The camera isn’t available yet. If you just allowed it, tap Scan again. Inside the Claude app, open this page in Safari or Chrome, or film the object and tap “Use a video”.'); }
-  go('live'); stream = s; const v = $('v'); v.srcObject = s; await v.play().catch(() => {}); awake(); dial(); advise();
+  advise(); dial(); go('live'); stream = s; const v = $('v'); v.srcObject = s; await v.play().catch(() => {}); awake();
   $('msg').textContent = 'Getting the scanner ready';
   try { await engine; } catch (e) { await home(); return toast(e.message); }
   while (page === 'live' && stream === s) {
