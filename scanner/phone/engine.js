@@ -162,13 +162,16 @@ function cloud(views, depths, region, minZ) {
       if (!ax || !ay) continue;
       let nx = ax[1] * ay[2] - ax[2] * ay[1], ny = ax[2] * ay[0] - ax[0] * ay[2], nz = ax[0] * ay[1] - ax[1] * ay[0]; const L = Math.hypot(nx, ny, nz); if (!L) continue;
       const s = (nx * (v.C[0] - X[0]) + ny * (v.C[1] - X[1]) + nz * (v.C[2] - X[2])) < 0 ? -1 / L : 1 / L;
-      if (sz / n < 2.5 && nz * s > .7) continue;                  // disc paper seen past the object's edge
+      if (sz / n < SKIRT + 1 && nz * s > .7) continue;                  // disc paper seen past the object's edge
       P.push(sx / n, sy / n, sz / n); N.push(nx * s, ny * s, nz * s);
     }
   });
   return { P: Float32Array.from(P), N: Float32Array.from(N) };
 }
 const pair = (a, b) => a && b ? [a[0] - b[0], a[1] - b[1], a[2] - b[2]] : null;
+
+// Closer to the disc than this (mm), paper and object blur together. The walls are carried straight down instead.
+const SKIRT = 2.5;
 
 /** Drop stray clumps. Returns the cleaned cloud and its bounds. */
 function clean(c, cell) {
@@ -348,7 +351,7 @@ const jobs = {
     return { n: c.P.length / 3, lo: c.lo, hi: c.hi, r: c.r };
   },
   build({ views, depths, region, cells }, report) {
-    const c = clean(cloud(views, depths, region, 1), 1.5), n = c.P.length / 3;
+    const c = clean(cloud(views, depths, region, SKIRT), 1.5), n = c.P.length / 3;
     if (n < 1500) throw new ScanError('Too little of the object could be measured. It may be shiny, clear or one plain colour. Dust it with dry shampoo, or stick on some patterned tape, and scan again.');
     raw = solid(c, cells, report); smooth(raw, 4);
     return { v: raw.v, f: raw.f, closed: raw.closed, points: n, cell: raw.h };

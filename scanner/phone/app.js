@@ -39,7 +39,9 @@ function gray(src, sw, sh) {
   const p = ctx.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h); for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = (p[i] * 77 + p[i + 1] * 150 + p[i + 2] * 29) >> 8; return { gray: g, w, h };
 }
 /** Look at one frame; keep it if it is the sharpest yet from its direction. */
-async function offer(f, freeId) {
+let looking = Promise.resolve();                       // the frame being checked; wait for it before using or clearing the photos
+function offer(f, freeId) { const p = check(f, freeId); looking = p.catch(() => {}); return p; }
+async function check(f, freeId) {
   const id = 'f' + (++count), r = await ask('look', { ...f, id, keep: true }, [f.gray.buffer]); let took = false, slot = null;
   if (r.at) {
     const ring = RINGS.findIndex(([a, b]) => r.at.el >= a && r.at.el < b);
@@ -65,7 +67,7 @@ function advise(r) {
   $('msg').textContent = t; $('msg').className = bad ? 'bad' : '';
 }
 async function live(fresh) {
-  if (fresh) { shots.clear(); await ask('clear').catch(() => {}); model = null; }
+  if (fresh) { await looking; shots.clear(); await ask('clear').catch(() => {}); model = null; }
   let s;
   try { if (!navigator.mediaDevices?.getUserMedia) throw 0; s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); }
   catch { go('home'); return toast('The camera isn’t available yet. If you just allowed it, tap Scan again. Inside the Claude app, open this page in Safari or Chrome, or film the object and tap “Use a video”.'); }
@@ -82,12 +84,12 @@ async function film(file) {
   const v = document.createElement('video'); v.muted = v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
   await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error('This phone can’t read that video.')); v.load(); setTimeout(() => no(new Error('That video took too long to open.')), 30000); });
   const n = Math.min(300, Math.max(60, Math.round(v.duration * 5))), me = run;
-  for (let i = 0; i < n; i++) { if (me !== run) return; await new Promise(ok => { v.onseeked = ok; v.currentTime = (i + .5) / n * v.duration; setTimeout(ok, 3000); }); await offer(gray(v, v.videoWidth, v.videoHeight)); step(`Looking through the video: ${shots.size} good photos`, i / n * .25); }
+  for (let i = 0; i < n; i++) { if (me !== run) return; await new Promise(ok => { v.onseeked = ok; v.currentTime = (i + .5) / n * v.duration; setTimeout(ok, 3000); }); if (me !== run) return; await offer(gray(v, v.videoWidth, v.videoHeight)); step(`Looking through the video: ${shots.size} good photos`, i / n * .25); }
   URL.revokeObjectURL(v.src);
 }
 async function album(files) {
   const me = run; let i = 0;
-  for (const f of files) { if (me !== run) return; try { const b = await createImageBitmap(f, { imageOrientation: 'from-image' }); await offer(gray(b, b.width, b.height), 'p' + f.name + f.size + f.lastModified); b.close(); } catch (e) { console.warn(f.name, e); } step(`Reading photo ${++i} of ${files.length}`, i / files.length * .25); }
+  for (const f of files) { if (me !== run) return; try { const b = await createImageBitmap(f, { imageOrientation: 'from-image' }); if (me !== run) return; await offer(gray(b, b.width, b.height), 'p' + f.name + f.size + f.lastModified); b.close(); } catch (e) { console.warn(f.name, e); } step(`Reading photo ${++i} of ${files.length}`, i / files.length * .25); }
 }
 
 // ---- building the model ----
@@ -96,7 +98,7 @@ async function work(collect) {
   const me = ++run, alive = () => me === run; go('work'); $('wT').textContent = 'Working on it'; $('wS').className = ''; $('wMore').hidden = true; $('wP').hidden = $('wN').hidden = false; $('wStop').textContent = 'Cancel'; step('Getting the scanner ready', 0); awake();
   let depth;
   try {
-    await engine; if (collect) await collect(); if (!alive()) return;
+    await engine; await looking; if (collect) await collect(); if (!alive()) return;
     if (shots.size < 12) throw new Error(`The marker disc could be read in only ${shots.size} pictures, and at least 12 are needed. Keep the whole disc in view, in focus and evenly lit.`);
     const scale = num('bar', 80, 120, 100) / 100, quick = $('fast').checked, T = quick ? 320 : 512;
     step('Working out where each photo was taken', .27); const cams = await ask('solve', { scale }); if (!alive()) return;
@@ -148,7 +150,7 @@ async function save(filename, data, type) {
 const act = fn => async e => { const b = e.currentTarget; b.disabled = true; try { await fn(e); } catch (x) { toast(x.message); } finally { b.disabled = false; } };
 
 $('scan').onclick = act(() => { live(true); return nap(800); });
-const picked = fn => async e => { const f = [...e.target.files]; e.target.value = ''; if (!f.length) return; shots.clear(); model = null; work(async () => { await ask('clear'); await fn(f); }); };
+const picked = fn => async e => { const f = [...e.target.files]; e.target.value = ''; if (!f.length) return; model = null; work(async () => { shots.clear(); await ask('clear'); await fn(f); }); };
 $('video').onchange = picked(f => film(f[0])); $('photos').onchange = picked(album);
 $('letter').onclick = act(() => save('marker-disc-letter.pdf', Disc.pdf('letter'), 'application/pdf')); $('a4').onclick = act(() => save('marker-disc-a4.pdf', Disc.pdf('a4'), 'application/pdf'));
 $('quit').onclick = home; $('make').onclick = () => work(); $('wStop').onclick = () => { run++; home(); };
