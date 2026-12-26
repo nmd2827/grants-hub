@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket 3D scanner</title>
+<meta name="claude:search" content="A 3D scanner that runs entirely in a phone's browser. A person stands an object on a printed marker disc, circles it with the camera while a ring fills in, and the page builds a solid model on the phone, shows it on a printer bed and saves an STL for 3D printing. Dark teal with an orange accent. Also called a photogrammetry or photo-to-3D app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="home" class="page">
+  <h1>Pocket 3D scanner</h1>
+  <svg id="art" viewBox="0 0 360 230" role="img" aria-label="A phone circling a figurine on the marker disc"></svg>
+  <button id="scan" class="big">Scan an object</button>
+  <div class="row"><label class="btn">Use a video<input id="video" type="file" accept="video/*"></label><label class="btn">Use photos<input id="photos" type="file" accept="image/*" multiple></label></div>
+  <section id="saved" hidden><h2>Saved models</h2><div id="models"></div></section>
+  <section><h2>The marker disc</h2>
+    <p>Print it once on matte paper at 100% size and cut it out. It tells the phone where it is and how big your object is.</p>
+    <div class="row"><button id="letter">Save disc (Letter)</button><button id="a4">Save disc (A4)</button></div>
+    <label class="field">Measured length of the 100 mm bar<input id="bar" type="number" inputmode="decimal" min="80" max="120" step="0.1" value="100"></label></section>
+  <section><h2>For a good scan</h2>
+    <ul><li>Up to about 14 cm (5½ in) across, standing in the middle of the disc.</li><li>Matte, patterned things work best. Dust shiny, clear or plain ones with dry shampoo, or add patterned tape.</li><li>Soft, even light. Don’t move the object on the disc.</li></ul></section>
+  <section><h2>Your printer</h2><p>Set for an Ender-3 V3 Neo. Check the height in its manual.</p>
+    <div class="three"><label class="field">Width (mm)<input id="bedx" type="number" inputmode="decimal" value="220"></label><label class="field">Depth (mm)<input id="bedy" type="number" inputmode="decimal" value="220"></label><label class="field">Height (mm)<input id="bedz" type="number" inputmode="decimal" value="220"></label></div></section>
+</main>
+
+<main id="live" hidden>
+  <div id="cam"><video id="v" playsinline muted autoplay></video><canvas id="dial" width="440" height="440" aria-hidden="true"></canvas><button id="quit">Close</button></div>
+  <div id="bar2"><p id="msg" role="status"></p><button id="make" class="big" disabled>Make it 3D</button><label id="fastL"><input type="checkbox" id="fast"> Quicker, with less detail</label></div>
+</main>
+
+<main id="work" class="page mid" hidden>
+  <h1 id="wT">Working on it</h1><p id="wS" role="status"></p><progress id="wP" max="1" value="0"></progress>
+  <p id="wN">Keep this page open and the screen on. Your photos never leave this phone.</p>
+  <button id="wMore" class="big" hidden>Add more photos</button><button id="wStop">Cancel</button>
+</main>
+
+<main id="result" class="page" hidden>
+  <canvas id="view" aria-label="Your model on the printer bed. Drag to turn it, pinch to zoom."></canvas>
+  <p id="size"></p><p id="fit"></p>
+  <button id="save" class="big">Save STL to print</button>
+  <p id="how">Then open Creality Cloud on this phone, import the STL, choose your printer and slice it.</p>
+  <div class="row"><button id="tip">Tip over</button><button id="shrink" hidden>Shrink to fit</button></div>
+  <label class="field">Height in mm, to change the size<input id="tall" type="number" inputmode="decimal" min="1" step="0.1"></label>
+  <label class="field">Name<input id="name" maxlength="60" autocomplete="off"></label>
+  <div class="row"><button id="more">Add photos</button><button id="back">Home</button></div>
+  <button id="del" class="quiet">Delete this model</button>
+</main>
+<div id="toast" role="alert"></div>
+<script src="disc.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,12 @@
 # Phone Scanner
 
+There are two versions:
+
+- **`phone/`: phone only.** The phone takes the photos, builds the model and saves the STL. No computer. For objects up
+  to about 14 cm across, standing on the printed marker disc. See [below](#phone-only-version).
+- **Everything else here: with a computer.** More accurate, and also handles large objects and people.
+
+
 Scan something with your phone and get a solid model, true to size, ready to print.
 
 The phone takes the photos and shows the result. A computer on the same Wi-Fi does the heavy work, so it has to be on
@@ -39,6 +46,18 @@ A printed platter turned by a small stepper motor makes the photos hands-free. O
 
 The program switches the motor off after every move. Keep it that way: left on, this motor gets hot enough to soften
 PLA.
+
+## Phone-only version
+
+`phone/` is a static web page. Any HTTPS host can serve it; the camera needs HTTPS. It fetches OpenCV (about 3 MB) from
+a public CDN. Photos stay on the phone.
+
+- `app.js`: screens, live camera with automatic photos, video and photo import, saved models, STL export
+- `engine.js`: worker that reads the markers, solves the camera positions and builds the closed surface
+- `depth.js`: depth measurement on the graphics chip (WebGL2)
+- `viewer.js`: 3D preview. `disc.js`: marker disc layout and its printable PDF
+
+It uses the same marker disc layout as the computer version, so either printed disc works with both.
 
 ## For developers
 
