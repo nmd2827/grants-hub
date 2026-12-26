@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Phone Scanner</title>
+<link rel="stylesheet" href="/static/phone.css">
+</head>
+<body>
+<main id="home" class="page" hidden>
+  <h1>Phone Scanner</h1>
+  <p>Take photos all the way around something, and get a solid model to print.</p>
+  <button class="go" data-mode="turntable"><b>Scan a small object</b><span>Stand it on the marker disc. The size comes out right by itself.</span></button>
+  <button class="go plain" data-mode="handheld"><b>Scan something big, or a person</b><span>Walk around it. Lay the scale card beside it to get the size.</span></button>
+  <h2 id="oldH">Your scans</h2>
+  <div id="old"></div>
+</main>
+
+<main id="shoot" hidden>
+  <div id="cam"><video id="v" playsinline muted autoplay></video><div id="flash"></div><button id="quit">Close</button></div>
+  <div id="bar">
+    <p id="msg" role="status"></p>
+    <label id="autoL"><input type="checkbox" id="auto"> Take photos by itself while I move</label>
+    <button id="b">Take photo</button>
+    <button id="make" class="plain">Make it 3D</button>
+  </div>
+</main>
+
+<main id="build" class="page" hidden>
+  <h1 id="bT">Making the model</h1><p id="bS"></p><progress id="bP" max="1"></progress>
+  <p id="bN">You can lock the phone. The computer keeps working.</p>
+  <button id="bMore" class="go" hidden>Take more photos</button><button id="bHome" class="plain">Back to my scans</button>
+</main>
+
+<main id="result" class="page" hidden>
+  <h1 id="rT"></h1><div id="view"></div>
+  <p id="rS" class="size"></p><p id="rF"></p>
+  <label>Real height, if you want to change the size (mm)<input id="rH" type="number" inputmode="decimal" min="1" step="0.1"></label>
+  <div class="row"><button id="rX" class="plain">Tip over</button><button id="rA" class="plain">Shrink to fit</button></div>
+  <button id="rD" class="go">Save the print file</button>
+  <p class="dim">Open the STL in Creality’s phone app or in Creality Print on a computer, then slice and print.</p>
+  <div class="row"><button id="rMore" class="plain">Add photos</button><button id="rHome" class="plain">My scans</button></div>
+</main>
+<script type="module" src="/static/phone.js"></script>
+</body>
+</html>

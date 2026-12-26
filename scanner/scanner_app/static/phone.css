@@ -1,0 +1,19 @@
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:#0f3d3e;color:#fff;font:17px/1.45 system-ui,sans-serif}
+h1{font-size:32px;line-height:1.1;margin:0}h2{font-size:20px;margin:14px 0 0}p{margin:0}.dim{opacity:.8;font-size:15px}
+.page{min-height:100%;padding:28px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-width:620px;margin:auto}
+button{font:inherit;font-weight:600;min-height:52px;border:0;border-radius:14px;padding:12px 18px;background:#fff;color:#0f3d3e}
+button.plain{background:#ffffff1f;color:#fff}button:disabled{opacity:.45}button:focus-visible{outline:3px solid #ff9a5c;outline-offset:2px}
+.go{text-align:left;padding:18px}.go b{display:block;font-size:20px}.go span{font-weight:400;font-size:15px}
+#rD,#bMore{text-align:center;background:#ff9a5c;color:#2b1204;font-size:19px}
+#old{display:grid;gap:8px}#old button{display:flex;justify-content:space-between;gap:12px;text-align:left}#old span{font-weight:400;opacity:.85}
+#shoot{height:100%;display:flex;flex-direction:column;background:#0b1415}
+#cam{flex:1;min-height:0;position:relative;background:#000}video{width:100%;height:100%;object-fit:contain;display:block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#quit{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;min-height:44px;background:#000a;color:#fff}
+#bar{padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center}#msg{min-height:2.9em;display:grid;place-items:center}.bad{color:#ffb38f}
+#b{background:#ff9a5c;color:#2b1204;font-size:19px;min-height:62px}
+label{display:grid;gap:6px;font-size:15px}#autoL{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font-size:16px}#autoL input{width:24px;height:24px;accent-color:#ff9a5c}
+input[type=number]{font:inherit;min-height:50px;border:0;border-radius:12px;padding:8px 14px;width:100%;background:#fff;color:#121617}
+progress{width:100%;height:16px;accent-color:#ff9a5c}.size{font-size:26px;font-weight:700}
+#view{height:46vh;min-height:260px;border-radius:14px;overflow:hidden;background:#0a2a2b;touch-action:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}

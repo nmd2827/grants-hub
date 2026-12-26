@@ -1,0 +1,39 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--side:light-dark(#0f3d3e,#0b2425);--ink:light-dark(#121617,#e9eeee);
+--soft:light-dark(#eef3f2,#1e2527);--line:light-dark(#cfd9d8,#364244);--dim:light-dark(#536163,#a2b0b1);--act:light-dark(#0f6a63,#3fb8a8);
+--on:light-dark(#fff,#06201d);--hot:light-dark(#b3380f,#ff9a6b)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:21px}h2{font-size:28px;line-height:1.15}h3{font-size:18px}
+button,input,select,.btn{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--act)}button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--act);color:var(--on);border-color:var(--act);font-weight:600}
+.link{background:none;border:0;padding:8px 0;text-decoration:underline}.danger{color:var(--hot)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+aside{background:var(--side);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+aside .link{color:#fff;margin-top:auto;justify-content:flex-start}aside :focus-visible{outline-color:#fff}
+aside .primary{background:#fff;color:#0f3d3e;border-color:#fff}
+nav{display:grid;gap:4px}nav button{background:none;border:0;color:#fff;display:block;text-align:left;overflow-wrap:anywhere}
+nav button small{display:block;opacity:.8;font-size:13px}nav button[aria-current=true]{background:#ffffff24}
+main{overflow:auto;padding:28px clamp(16px,3vw,44px) 60px;display:grid;gap:26px;align-content:start}
+section{display:grid;gap:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.end{justify-content:flex-end}.spread{justify-content:space-between}
+.dim{color:var(--dim)}.warn{color:var(--hot);font-weight:600}
+.steps{display:flex;gap:4px;border-bottom:1px solid var(--line)}.steps button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}
+.steps button[aria-selected=true]{border-color:var(--act);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start}
+label{display:grid;gap:4px;font-size:15px}label.pick{grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;cursor:pointer}
+label.pick input{min-height:0;width:20px;height:20px;margin-top:2px;accent-color:var(--act)}label.pick b{display:block}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0}
+.qr{background:#fff;padding:6px;border-radius:8px;width:210px;height:210px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.shots figure{margin:0;position:relative}.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:var(--soft)}
+.shots button{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:15px;background:#000a;color:#fff;border:0}
+progress{width:100%;height:14px;accent-color:var(--act)}
+#view{width:100%;height:min(62vh,620px);min-height:300px;border-radius:10px;background:var(--soft);overflow:hidden;touch-action:none}
+.big{font-size:36px;font-weight:700;line-height:1.1}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}input[type=number],input:not([type]),select{width:100%}
+dialog{border:0;border-radius:14px;padding:24px;width:min(480px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog form{display:grid;gap:18px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;max-width:min(560px,calc(100vw - 32px));visibility:hidden}#toast.on{visibility:visible}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}
+@media(max-width:760px){body{display:block;height:auto}aside{overflow:visible}main{overflow:visible}}

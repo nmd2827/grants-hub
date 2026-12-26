@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Scanner</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<aside>
+  <h1>Phone Scanner</h1>
+  <button id="new" class="primary">New scan</button>
+  <nav id="list" aria-label="Scans"></nav>
+  <button id="setup" class="link">Scan and setup</button>
+</aside>
+<main id="main"></main>
+
+<dialog id="newDlg"><form method="dialog">
+  <h2>New scan</h2>
+  <label>Name <input id="nName" maxlength="80" placeholder="Bracket"></label>
+  <fieldset><legend>How will you scan it?</legend>
+    <label class="pick"><input type="radio" name="mode" value="turntable" checked>
+      <span><b>On the marker disc</b>For anything up to about 14 cm (5½ in) across, with or without the turntable. Most accurate, and the size is automatic.</span></label>
+    <label class="pick"><input type="radio" name="mode" value="handheld">
+      <span><b>Walk around it</b>For people, furniture and other large things. Put the scale card beside it to get the true size.</span></label>
+  </fieldset>
+  <p class="row end"><button value="cancel" formnovalidate>Cancel</button><button id="nGo" value="ok" class="primary">Create scan</button></p>
+</form></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
